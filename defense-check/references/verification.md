@@ -30,7 +30,11 @@
 
 ## 工具协定
 
-默认会话内逐行核对，标明“文本核对”。仅当宿主允许运行且本 Skill 下相应可信脚本存在时，用 python 加以下相对路径，标准输入单个 UTF-8 JSON，禁止把正文拼入命令。仅采纳成功退出且 ok=true 的 data。工具缺失继续文本模式；失败说明 code、need，校验失败不得回退为通过，输入错误先纠正。分项标记真实核对方式。
+宿主允许时，同一份已授权记录的操作优先一次执行 python -B scripts/check_batch.py。输入 JSON 包含 record（下方索引请求）、quotes（按正文非空行预测的 id 和 quote 对象数组）、metrics（下方计算请求数组）。空项用 []。返回 data.records、matches、metrics，按请求顺序对应。只引用 matches 中确认的原文，数值必须与原文再次对应。本批任一失败均不采纳部分结果；说明缺口，不盲重试。已有记录未改变时复用已核结果，新引文单独校验。仅在用户指定文本模式、缺脚本或无执行权限时标明文本核对。
+
+Windows 已知受权记录路径时，同一条 PowerShell 调用内用 [string]$text = [IO.File]::ReadAllText($recordPath,[Text.Encoding]::UTF8) 取得纯文本，不直接序列化 Get-Content 对象。使用 UTF-8 管道，ConvertTo-Json -Depth 8 -Compress，检查子进程退出码和 ok。不要为找例子读取 tests 或 examples，不把原文嵌入命令字符串。单项工具也用 python -B。
+
+文本降级时逐行核对并注明“文本核对”。仅当宿主允许运行且本 Skill 下相应可信脚本存在时，用 python 加以下相对路径，标准输入单个 UTF-8 JSON，禁止把正文拼入命令。仅采纳成功退出且 ok=true 的 data。工具缺失继续文本模式；失败说明 code、need，校验失败不得回退为通过，输入错误先纠正。分项标记真实核对方式。
 
 - scripts/index_evidence.py 输入 source、version、start（下一编号整数）、text。返回记录数组 id/source/version/line/text。
 - scripts/verify_quote.py 输入 evidence（取索引原记录）、quote。仅接受相同 id 且 matched=true。文字命中不等于语义支持。

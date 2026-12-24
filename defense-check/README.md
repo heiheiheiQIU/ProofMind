@@ -9,6 +9,7 @@ AI 帮助你完成项目，知底帮助你真正理解项目。
 ```text
 defense-check/
 ├── SKILL.md                 入口：触发、材料权限、模式、路由、停止与报告
+├── scripts/                 批量核查与单项工具（Python 3.11 标准库）
 ├── references/              规则：回合控制、证据核查、追问、团队答辩、判定与报告
 ├── templates/               会话内项目卡、答辩一页报告、复测卡
 ├── examples/                合成样例：input（纯输入）/ followup（追加轮次）/ expected（复盘答案）
@@ -21,7 +22,7 @@ defense-check/
 1. 保持 `defense-check/` 目录完整，不要只复制 `SKILL.md` 一个文件。
 2. 在支持 Skill 目录（读取 `SKILL.md` 及其引用的相对路径文件）的对话客户端中加载本目录，使 `defense-check` 可被触发；若客户端支持压缩包导入，直接上传包含 `defense-check/` 的 zip。
 3. 新开一个会话，第一条消息以“知底”开头并粘贴材料即可。客户端不支持目录加载时，本 Skill 的团队多轮功能不完整，请改用支持引用文件的客户端。
-4. 不需要联网、不需要单独安装依赖；可选脚本见下文“核对方式”。
+4. 本地工具无需联网或第三方依赖；宿主模型可能需要联网。卸载时在客户端禁用并移除导入的 Skill。
 
 ## 怎么用
 
@@ -55,8 +56,8 @@ defense-check/
 
 ## 核对方式与可选脚本
 
-- 默认使用**文本核对**：在会话内逐行编号、人工回查短引文并展示算式，报告中标注“文本核对”。
-- 若 `defense-check/scripts/` 存在且客户端允许运行本地 Python（标准库，无联网），可改用脚本核对：`index_evidence.py`、`verify_quote.py`、`calculate_metrics.py`，均以单个 UTF-8 JSON 作为标准输入、单个 JSON 作为标准输出；脚本缺失或执行失败时自动退回文本核对，并在报告中注明。工具不可用不影响对主张的判断。
+- 允许执行时，首轮同一记录优先用 check_batch.py 合并索引、引文校验和复算。脚本缺失或权限受限时标注文本核对。校验失败不得改称通过。
+- 在本目录执行 python -B -m unittest discover -s tests 运行回归，python -B tests/test_batch.py --bench 复现本地耗时对照。无需模型。请勿把测试答案传入模型。
 
 ## 隐私与边界
 
@@ -72,4 +73,4 @@ defense-check/
 - `tests/cases.json`：30 个单句判断点（职责、数值、数据来源、部署、缺失、冲突各 5），字段与判分口径见 `tests/README.md`。
 - `tests/behavior.md`：交互行为检查表；`tests/results.md`：当前已实测与未实测的记录。
 
-本目录当前为可加载的规则与样例版本，尚未在特定客户端完成实测；以 `tests/results.md` 的实际记录为准，未测项不宣称通过。
+旧版单项工具已在 TeleAgent v3.3.0 验证；集成批量版尚待客户端复测。tests/results.md 为历史文本测试记录。
