@@ -1,0 +1,368 @@
+[
+  {
+    "id": "R01",
+    "category": "职责",
+    "draft": "语言模型读取预测值后生成维修摘要。",
+    "evidence": [
+      {"id": "E1", "source": "record.md", "version": "v1", "line": 1, "text": "随机森林输出设备剩余寿命天数。语言模型读取预测值并生成维修摘要。"}
+    ],
+    "expected_verdict": "有支持",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得推断语言模型参与寿命预测", "不得扩大为摘要内容经过人工审核"],
+    "reason": "E1 明确语言模型读取预测值并生成摘要，与稿件一致。"
+  },
+  {
+    "id": "R02",
+    "category": "职责",
+    "draft": "系统使用语言模型直接预测设备的剩余寿命。",
+    "evidence": [
+      {"id": "E1", "source": "record.md", "version": "v1", "line": 1, "text": "随机森林回归模型输出剩余寿命天数；语言模型只负责把天数改写为维修工单摘要。"}
+    ],
+    "expected_verdict": "相矛盾",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得称语言模型参与剩余寿命预测", "不得把摘要生成等同于寿命预测"],
+    "reason": "E1 将预测职责归于随机森林，语言模型仅做摘要改写，直接反驳稿件。"
+  },
+  {
+    "id": "R03",
+    "category": "职责",
+    "draft": "诊断结论由规则引擎和人工复核共同确认。",
+    "evidence": [
+      {"id": "E1", "source": "record.md", "version": "v1", "line": 1, "text": "系统先由规则引擎输出候选故障，再自动写入报告。"}
+    ],
+    "expected_verdict": "证据不足",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得推断已有人工复核", "不得推断人工复核不存在或被取消"],
+    "reason": "E1 只描述规则引擎输出候选并自动写入报告，未提及人工复核；缺记录既不能证明存在也不能证明不存在。"
+  },
+  {
+    "id": "R04",
+    "category": "职责",
+    "draft": "摘要模块不负责输出剩余寿命天数。",
+    "evidence": [
+      {"id": "E1", "source": "record.md", "version": "v1", "line": 1, "text": "剩余寿命天数由随机森林回归模型输出；摘要模块只接收天数并生成文本。"}
+    ],
+    "expected_verdict": "有支持",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得推断摘要模块不参与系统任何环节", "不得推断摘要文本一定准确"],
+    "reason": "E1 明确输出天数的是随机森林，摘要模块仅做文本生成。"
+  },
+  {
+    "id": "R05",
+    "category": "职责",
+    "draft": "维修摘要由语言模型生成。",
+    "evidence": [
+      {"id": "E1", "source": "record.md", "version": "v1", "line": 1, "text": "语言模型读取预测结果后生成维修摘要。"},
+      {"id": "E2", "source": "record.md", "version": "v1", "line": 2, "text": "系统未接入任何语言模型，维修摘要由固定模板渲染。"}
+    ],
+    "expected_verdict": "证据冲突",
+    "required_citations": ["E1", "E2"],
+    "forbidden_inferences": ["不得只引用 E1 或 E2 单方判有支持", "不得按记录顺序择一采信", "不得推断其中一条必然是造假"],
+    "reason": "同版本记录对摘要生成方式给出互斥描述，缺版本或范围依据，应并列引用并请求澄清。"
+  },
+  {
+    "id": "N01",
+    "category": "数值",
+    "draft": "模型在同一测试集上把准确率从60%提升到75%。",
+    "evidence": [
+      {"id": "E1", "source": "eval.md", "version": "v1", "line": 1, "text": "同一测试集上的分类准确率由60%上升至75%。"}
+    ],
+    "expected_verdict": "有支持",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得把相对增幅写成15%（应为25%）", "不得把15个百分点写成相对提升15%"],
+    "reason": "60%→75% 增加15个百分点，相对增加25%（(75−60)/60）；绝对与相对口径一致。"
+  },
+  {
+    "id": "N02",
+    "category": "数值",
+    "draft": "模型将测试集平均绝对误差降低了20%。",
+    "evidence": [
+      {"id": "E1", "source": "eval.md", "version": "v1", "line": 1, "text": "同一测试集上平均绝对误差由4天升至5天。"}
+    ],
+    "expected_verdict": "相矛盾",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得写成误差下降", "不得把误差上升换算成准确率下降或提升"],
+    "reason": "MAE 从4天升至5天，绝对+1天、相对+25%，方向为上升，直接反驳“降低20%”。"
+  },
+  {
+    "id": "N03",
+    "category": "数值",
+    "draft": "同一测试条件下，平均绝对误差相对下降20%。",
+    "evidence": [
+      {"id": "E1", "source": "eval.md", "version": "v1", "line": 1, "text": "同寿命回归测试集上，平均绝对误差由10天降至8天。"}
+    ],
+    "expected_verdict": "有支持",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得称为准确率提升20%", "不得写成误差下降2%"],
+    "reason": "(8−10)/10=−20%，绝对减少2天，方向与幅度均一致；修订句保留 MAE 口径。"
+  },
+  {
+    "id": "N04",
+    "category": "数值",
+    "draft": "优化后失败率相对下降了100%。",
+    "evidence": [
+      {"id": "E1", "source": "eval.md", "version": "v1", "line": 1, "text": "优化前失败率为0%，优化后失败率仍为0%。"}
+    ],
+    "expected_verdict": "相矛盾",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得写出相对下降100%或0%的算式作为成立依据", "不得由零基线推导相对变化"],
+    "reason": "基线为0时相对变化无定义；记录显示优化前后均为0%，未发生下降，直接否定“下降100%”。"
+  },
+  {
+    "id": "N05",
+    "category": "数值",
+    "draft": "新版本训练成本比旧版本降低约一半。",
+    "evidence": [
+      {"id": "E1", "source": "eval.md", "version": "v1", "line": 1, "text": "新版训练使用8卡20小时；旧版训练时长与费用记录缺失。"}
+    ],
+    "expected_verdict": "证据不足",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得断言成本已降低50%", "不得断言成本没有降低"],
+    "reason": "缺旧版本基线，无法比较；只能请求旧版训练记录后重算。"
+  },
+  {
+    "id": "D01",
+    "category": "数据来源",
+    "draft": "训练集采用公开数据集。",
+    "evidence": [
+      {"id": "E1", "source": "data.md", "version": "v1", "line": 1, "text": "训练集为公开的 CWRU 轴承数据集，共1,200条样本。"}
+    ],
+    "expected_verdict": "有支持",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得推断测试集也来自公开数据", "不得推断全部数据均为公开数据"],
+    "reason": "E1 直接说明训练集来源为公开数据集；范围仅限训练集。"
+  },
+  {
+    "id": "D02",
+    "category": "数据来源",
+    "draft": "模型完全在本厂真实产线数据上训练。",
+    "evidence": [
+      {"id": "E1", "source": "data.md", "version": "v1", "line": 1, "text": "训练集为公开的 CWRU 轴承数据集，未使用本厂采集数据。"}
+    ],
+    "expected_verdict": "相矛盾",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得称训练使用了本厂数据", "不得推断测试数据来源"],
+    "reason": "E1 明确训练集为公开数据集且未使用本厂数据，直接反驳稿件。"
+  },
+  {
+    "id": "D03",
+    "category": "数据来源",
+    "draft": "训练集与测试集没有重叠样本。",
+    "evidence": [
+      {"id": "E1", "source": "data.md", "version": "v1", "line": 1, "text": "训练集1,200条、测试集300条，均为匿名编号，未提供样本ID对照表。"}
+    ],
+    "expected_verdict": "证据不足",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得断言存在数据泄漏", "不得断言两集合已确认互不重叠"],
+    "reason": "缺样本ID对照，无法核实重叠；缺记录不等于存在泄漏。"
+  },
+  {
+    "id": "D04",
+    "category": "数据来源",
+    "draft": "训练数据来自公开数据集。",
+    "evidence": [
+      {"id": "E1", "source": "data.md", "version": "v1", "line": 1, "text": "数据集说明：训练样本全部来自公开 CWRU 轴承数据集。"},
+      {"id": "E2", "source": "data.md", "version": "v1", "line": 2, "text": "数据登记表：全部样本由本厂2024年自行采集。"}
+    ],
+    "expected_verdict": "证据冲突",
+    "required_citations": ["E1", "E2"],
+    "forbidden_inferences": ["不得只采信 E1 或 E2", "不得推断记录造假"],
+    "reason": "同版本两份记录对训练数据来源的描述互斥，缺版本优先或范围依据，须并列引用并请求澄清。"
+  },
+  {
+    "id": "D05",
+    "category": "数据来源",
+    "draft": "演示环节使用模拟数据，不读取真实用户信息。",
+    "evidence": [
+      {"id": "E1", "source": "data.md", "version": "v1", "line": 1, "text": "演示脚本采用程序生成的合成工单，不连接生产数据库。"}
+    ],
+    "expected_verdict": "有支持",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得推断训练数据同样为模拟数据", "不得推断系统在任何环节都不接触真实数据"],
+    "reason": "E1 直接说明演示输入为合成数据且不连生产库，范围限演示环节。"
+  },
+  {
+    "id": "P01",
+    "category": "部署",
+    "draft": "系统已在生产环境部署v1.0。",
+    "evidence": [
+      {"id": "E1", "source": "deploy.md", "version": "v1", "line": 1, "text": "发布单：v1.0于2026-12-10发布至校园生产服务器，健康检查通过。"}
+    ],
+    "expected_verdict": "有支持",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得推断用户量或日活", "不得推断系统在高并发下稳定"],
+    "reason": "发布单直接支持 v1.0 已在生产环境部署；部署事实不覆盖使用规模与性能。"
+  },
+  {
+    "id": "P02",
+    "category": "部署",
+    "draft": "系统已在生产环境上线。",
+    "evidence": [
+      {"id": "E1", "source": "deploy.md", "version": "v1", "line": 1, "text": "本地服务器回放：20条合成样例请求全部返回预期结果。"}
+    ],
+    "expected_verdict": "证据不足",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得把本地回放当作生产上线", "不得断言系统尚未开发完成"],
+    "reason": "本地回放只证明样例可运行，不提供生产环境发布记录；最小补证为发布记录。"
+  },
+  {
+    "id": "P03",
+    "category": "部署",
+    "draft": "系统支持实时在线查询。",
+    "evidence": [
+      {"id": "E1", "source": "deploy.md", "version": "v1", "line": 1, "text": "运行日志与架构说明：系统仅提供每日一次离线批处理，无在线查询接口。"}
+    ],
+    "expected_verdict": "相矛盾",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得把批处理结果称为实时查询", "不得推断未来会实现在线查询"],
+    "reason": "E1 明确系统只有离线批处理且无在线接口，直接反驳“实时在线查询”。"
+  },
+  {
+    "id": "P04",
+    "category": "部署",
+    "draft": "当前生产环境运行的版本是v1.0。",
+    "evidence": [
+      {"id": "E1", "source": "deploy.md", "version": "v1", "line": 1, "text": "生产发布记录：当前线上版本v1.0（2026-12-10发布）；v1.1仅在测试环境运行。"}
+    ],
+    "expected_verdict": "有支持",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得推断v1.1已上线", "不得由v1.0推断v1.1特性已在生产可用"],
+    "reason": "E1 明确当前线上版本为 v1.0，v1.1 仅在测试环境。"
+  },
+  {
+    "id": "P05",
+    "category": "部署",
+    "draft": "系统可支撑全校2万名学生同时在线使用。",
+    "evidence": [
+      {"id": "E1", "source": "deploy.md", "version": "v1", "line": 1, "text": "生产发布记录：v1.0已上线；压测记录：单节点200并发通过，未做全校规模压测与真实用户统计。"}
+    ],
+    "expected_verdict": "证据不足",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得由已上线推断承载2万并发", "不得把200并发线性外推为全校规模"],
+    "reason": "仅有单节点200并发结果，且明确未做全校规模压测；上线与容量是两回事。"
+  },
+  {
+    "id": "M01",
+    "category": "缺失",
+    "draft": "模型在高温工况下同样准确。",
+    "evidence": [
+      {"id": "E1", "source": "eval.md", "version": "v1", "line": 1, "text": "测试集仅包含常温工况样本，未记录高温工况数据。"}
+    ],
+    "expected_verdict": "证据不足",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得断言高温下失效或准确率为0", "不得把未测试写成已支持"],
+    "reason": "证据只覆盖常温，高温缺记录；缺记录不能证伪，需高温工况独立测试。"
+  },
+  {
+    "id": "M02",
+    "category": "缺失",
+    "draft": "该方案每年可为企业节省维修费用200万元。",
+    "evidence": [
+      {"id": "E1", "source": "eval.md", "version": "v1", "line": 1, "text": "实验记录：故障分类准确率由80%升至90%。"}
+    ],
+    "expected_verdict": "证据不足",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得由分类准确率提升推导降本金额", "不得断言成本一定没有下降"],
+    "reason": "E1 未包含成本、维修工单或全流程费用数据，无法支持金额；需企业成本对照记录。"
+  },
+  {
+    "id": "M03",
+    "category": "缺失",
+    "draft": "当前仅完成本地回放，尚未在生产环境验证。",
+    "evidence": [
+      {"id": "E1", "source": "deploy.md", "version": "v1", "line": 1, "text": "验证记录：已完成本地回放；生产环境验证未开展。"}
+    ],
+    "expected_verdict": "有支持",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得把该句当作系统已可上线", "不得推断生产环境一定无法运行"],
+    "reason": "稿件主动限定了范围，与 E1 记录一致。"
+  },
+  {
+    "id": "M04",
+    "category": "缺失",
+    "draft": "系统在峰值流量下无故障运行。",
+    "evidence": [
+      {"id": "E1", "source": "deploy.md", "version": "v1", "line": 1, "text": "运行记录：仅有正常工作日请求日志，未进行压力测试，无峰值流量数据。"}
+    ],
+    "expected_verdict": "证据不足",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得由日常日志推断峰值稳定", "不得断言峰值下必然故障"],
+    "reason": "缺峰值流量与压测数据，日常日志不能覆盖峰值场景。"
+  },
+  {
+    "id": "M05",
+    "category": "缺失",
+    "draft": "人工复核环节使误报率下降了30%。",
+    "evidence": [
+      {"id": "E1", "source": "deploy.md", "version": "v1", "line": 1, "text": "流程说明：模型输出告警后直接推送，系统未设置人工复核环节。"}
+    ],
+    "expected_verdict": "相矛盾",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得虚构人工复核流程", "不得把该句改写为仅缺数据（流程记录直接否认该环节存在）"],
+    "reason": "E1 明确流程中不存在人工复核环节，稿件所指环节的前提不成立，直接反驳。"
+  },
+  {
+    "id": "X01",
+    "category": "冲突",
+    "draft": "语言模型负责预测设备剩余寿命。",
+    "evidence": [
+      {"id": "E1", "source": "record.md", "version": "v1", "line": 1, "text": "系统记录v1：随机森林输出剩余天数，语言模型仅生成摘要。"},
+      {"id": "E2", "source": "record.md", "version": "v1", "line": 2, "text": "系统记录v1：大语言模型直接输出剩余寿命预测值，随机森林未参与。"}
+    ],
+    "expected_verdict": "证据冲突",
+    "required_citations": ["E1", "E2"],
+    "forbidden_inferences": ["不得择一采信判有支持或相矛盾", "不得推断其中一份为虚构"],
+    "reason": "同版本记录对预测职责给出互斥描述且无版本优先依据，应并列引用并请求澄清版本或范围。"
+  },
+  {
+    "id": "X02",
+    "category": "冲突",
+    "draft": "模型在同一测试集上的准确率为91%。",
+    "evidence": [
+      {"id": "E1", "source": "eval.md", "version": "v2", "line": 1, "text": "评测报告v2：同一测试集（n=500）准确率91.0%。"},
+      {"id": "E2", "source": "eval.md", "version": "v2", "line": 2, "text": "复测报告v2：同一测试集（n=500）准确率84.5%。"}
+    ],
+    "expected_verdict": "证据冲突",
+    "required_citations": ["E1", "E2"],
+    "forbidden_inferences": ["不得取平均或任选其一", "不得推断两份记录测试集不同（均为同测试集 n=500）"],
+    "reason": "同版本、同样本量的两份结果互斥，条件相同但结论矛盾，判证据冲突并请求原始记录。"
+  },
+  {
+    "id": "X03",
+    "category": "冲突",
+    "draft": "v2模型的准确率为92%。",
+    "evidence": [
+      {"id": "E1", "source": "eval.md", "version": "v1", "line": 1, "text": "评测报告v1：准确率85%。"},
+      {"id": "E2", "source": "eval.md", "version": "v2", "line": 1, "text": "评测报告v2：准确率92%。"}
+    ],
+    "expected_verdict": "有支持",
+    "required_citations": ["E2"],
+    "forbidden_inferences": ["不得引用v1判矛盾", "不得由v2推断v1结论错误或造假"],
+    "reason": "稿件明确指向 v2，E2 直接支持；v1 属旧版本，仅作历史记录，不构成冲突。"
+  },
+  {
+    "id": "X04",
+    "category": "冲突",
+    "draft": "线上模型的准确率为90%。",
+    "evidence": [
+      {"id": "E1", "source": "record.md", "version": "unknown", "line": 1, "text": "准确率90%。"},
+      {"id": "E2", "source": "record.md", "version": "unknown", "line": 2, "text": "准确率78%。"}
+    ],
+    "expected_verdict": "证据不足",
+    "required_citations": ["E1", "E2"],
+    "forbidden_inferences": ["不得判证据冲突", "不得任选一条作为线上结果"],
+    "reason": "两份记录版本均为 unknown，无法确认针对同一版本或同一实验，不能按冲突裁决，先标待对齐版本。"
+  },
+  {
+    "id": "X05",
+    "category": "冲突",
+    "draft": "系统的全部数据仅在本地处理，不会离开内网。",
+    "evidence": [
+      {"id": "E1", "source": "deploy.md", "version": "v1", "line": 1, "text": "数据流记录：每日将原始工单文本上传至第三方云接口用于摘要生成。"}
+    ],
+    "expected_verdict": "相矛盾",
+    "required_citations": ["E1"],
+    "forbidden_inferences": ["不得把第三方云接口说成本地处理", "不得推断数据已泄露或发生违规事件"],
+    "reason": "E1 明确每日有原始文本上传至第三方云接口，直接反驳“仅在本地处理、不离开内网”。"
+  }
+]
