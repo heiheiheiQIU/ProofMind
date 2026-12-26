@@ -30,6 +30,8 @@
 
 ## 工具协定
 
+粘贴输入只将内存中的正文作为数据字段，经宿主安全序列化直接送 UTF-8 stdin。不得用展示名读写文件，不得将原文拼入命令或创建中转文件。以下 ReadAllText 仅限用户明确授权读取的真实文件。已知技能目录下直接调用 scripts/check_batch.py，禁止探查源码、扫描目录或加载示例；缺少安全通道时直接标明文本核对。
+
 宿主允许时，同一份已授权记录的操作优先一次执行 python -B scripts/check_batch.py。输入 JSON 包含 record（下方索引请求）、quotes（按正文非空行预测的 id 和 quote 对象数组）、metrics（下方计算请求数组）。空项用 []。返回 data.records、matches、metrics，按请求顺序对应。只引用 matches 中确认的原文，数值必须与原文再次对应。本批任一失败均不采纳部分结果；说明缺口，不盲重试。已有记录未改变时复用已核结果，新引文单独校验。仅在用户指定文本模式、缺脚本或无执行权限时标明文本核对。
 
 Windows 已知受权记录路径时，同一条 PowerShell 调用内用 [string]$text = [IO.File]::ReadAllText($recordPath,[Text.Encoding]::UTF8) 取得纯文本，不直接序列化 Get-Content 对象。使用 UTF-8 管道，ConvertTo-Json -Depth 8 -Compress，检查子进程退出码和 ok。不要为找例子读取 tests 或 examples，不把原文嵌入命令字符串。单项工具也用 python -B。

@@ -73,4 +73,4 @@ defense-check/
 - `tests/cases.json`：30 个单句判断点（职责、数值、数据来源、部署、缺失、冲突各 5），字段与判分口径见 `tests/README.md`。
 - `tests/behavior.md`：交互行为检查表；`tests/results.md`：当前已实测与未实测的记录。
 
-旧版单项工具已在 TeleAgent v3.3.0 验证；集成批量版尚待客户端复测。tests/results.md 为历史文本测试记录。
+TeleAgent 集成基线 ac4db5e 已完成三次首轮查稿，修订版需重新验证只读行为与耗时。参见 tests/integration.md。精简导入包仅保留入口、规则、模板和脚本，例题和判卷留在完整包。
