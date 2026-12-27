@@ -32,6 +32,7 @@ files = {p: git("show", "HEAD:" + p) for p in paths}
 # Keep the internal chronological log in Git; distribute a de-identified summary.
 files["defense-check/tests/results.md"] = git("show", "HEAD:release/results.md")
 files["00-START.txt"] = git("show", "HEAD:release/00-START.txt")
+files["00-ProofMind-Report.pdf"] = git("show", "HEAD:release/ProofMind-Brief.pdf")
 runtime = {p: v for p,v in files.items() if p == "defense-check/SKILL.md" or
            p.startswith(("defense-check/references/", "defense-check/templates/", "defense-check/scripts/"))}
 if len(runtime) != 14:

@@ -39,6 +39,15 @@ def separate():
 
 
 class BatchTest(unittest.TestCase):
+    def test_omitted_negation(self):
+        for text, quote in [("未上线", "上线"), ("尚未支持支付", "支持支付"),
+                            ("旧版上线，新版未上线", "上线"), ("not deployed", "deployed")]:
+            payload = dict(record=dict(RECORD, text=text), metrics=[],
+                           quotes=[dict(id="E1", quote=quote)])
+            call("check_batch", payload, "QUOTE_CONTEXT")
+            payload["quotes"][0]["quote"] = text
+            self.assertTrue(call("check_batch", payload)["matches"][0]["matched"])
+
     def test_equivalent(self):
         self.assertEqual(separate(), call("check_batch", PAYLOAD))
 
