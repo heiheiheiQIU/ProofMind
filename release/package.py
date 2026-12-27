@@ -29,6 +29,9 @@ paths = git("ls-tree", "-r", "--name-only", "HEAD", "--", "defense-check").decod
 if any(not re.fullmatch(r"defense-check/((README|SKILL)\.md|(?:references|templates|examples|scripts|tests)/[\w./-]+\.(md|json|py))", p) for p in paths):
     raise ValueError("Unexpected archive member")
 files = {p: git("show", "HEAD:" + p) for p in paths}
+# Keep the internal chronological log in Git; distribute a de-identified summary.
+files["defense-check/tests/results.md"] = git("show", "HEAD:release/results.md")
+files["00-START.txt"] = git("show", "HEAD:release/00-START.txt")
 runtime = {p: v for p,v in files.items() if p == "defense-check/SKILL.md" or
            p.split("/")[1] in ("references", "templates", "scripts")}
 if len(runtime) != 14:
