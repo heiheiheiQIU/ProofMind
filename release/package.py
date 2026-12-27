@@ -33,7 +33,7 @@ files = {p: git("show", "HEAD:" + p) for p in paths}
 files["defense-check/tests/results.md"] = git("show", "HEAD:release/results.md")
 files["00-START.txt"] = git("show", "HEAD:release/00-START.txt")
 runtime = {p: v for p,v in files.items() if p == "defense-check/SKILL.md" or
-           p.split("/")[1] in ("references", "templates", "scripts")}
+           p.startswith(("defense-check/references/", "defense-check/templates/", "defense-check/scripts/"))}
 if len(runtime) != 14:
     raise ValueError("Review changed runtime inventory")
 files["START.html"] = git("show", "HEAD:release/START.html")
